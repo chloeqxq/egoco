@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying</title>
+  <meta name="description" content="EgoCo: two humanoids carry a long object through unfamiliar multi-room environments using only onboard egocentric sensing and communication, with no motion capture, prebuilt map, or prescribed route." />
+  <link rel="canonical" href="https://chloeqxq.github.io/EgoCo_ProjectPage/" />
+  <meta property="og:title" content="EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying" />
+  <meta property="og:description" content="Humanoid–humanoid collaborative carrying from egocentric perception, deployed zero-shot on two Unitree G1 humanoids." />
+  <meta property="og:image" content="https://chloeqxq.github.io/EgoCo_ProjectPage/static/overview.jpg" />
+  <meta property="og:url" content="https://chloeqxq.github.io/EgoCo_ProjectPage/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Humanoid–Humanoid Collaboration</p>
+      <h1><span class="brand">EgoCo</span>: From Egocentric Perception to Object-Centric Collaborative Carrying</h1>
+
+      <p class="authors">
+        <a href="https://chloeqxq.github.io/" target="_blank" rel="noopener">Qixin Xiao</a>,
+        <span>Z. Xu</span>,
+        <span>Y. Li</span>,
+        <span>H. Liu</span>,
+        <a href="https://web.eecs.umich.edu/~stellayu/" target="_blank" rel="noopener">Stella X. Yu</a>
+      </p>
+      <p class="affil"><img src="static/umich.png" alt="" /> University of Michigan</p>
+
+      <div class="buttons">
+        <span class="btn disabled" title="Coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L17.5 8H14zM8 13h8v2H8zm0 4h8v2H8zm0-8h4v2H8z"/></svg>
+          Paper <em>soon</em>
+        </span>
+        <span class="btn disabled" title="Coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Video <em>soon</em>
+        </span>
+        <span class="btn disabled" title="Coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+          Code <em>soon</em>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <figure class="teaser">
+      <a href="static/overview.jpg" target="_blank" rel="noopener"><img src="static/overview.jpg" alt="EgoCo overview: map-free egocentric perception, a situation-centric high-level planner, a kinematics-consistent mid-level policy, a whole-body low-level controller, and staged training in Isaac Lab" /></a>
+      <figcaption>
+        <strong>EgoCo overview.</strong> Two humanoids carry a long object to a goal through unfamiliar multi-room layouts.
+        Each robot perceives only through its own onboard LiDAR; a hierarchy of planner, multi-robot policy, and
+        whole-body controller turns these egocentric views into coordinated motion.
+      </figcaption>
+    </figure>
+
+    <section class="stats">
+      <div><b>0</b><span>motion capture, prebuilt maps, or reference routes</span></div>
+      <div><b>2,000</b><span>simulated evaluation routes</span></div>
+      <div><b>2×</b><span>Unitree G1 humanoids, deployed zero-shot</span></div>
+    </section>
+
+    <section>
+      <h2>Abstract</h2>
+      <p>
+        Carrying a long object together through an unfamiliar building requires two humanoids to agree on where the
+        shared object should go next, while each robot sees only part of the scene. We present <b>EgoCo</b>, a
+        hierarchical framework for object-centric collaborative carrying from egocentric perception. The robots rely
+        only on onboard sensing and lightweight communication, without motion capture, a prebuilt map, or a prescribed
+        route. Each robot proposes the shared object's motion from its own view; rigid-body kinematics turns these
+        proposals into compatible per-robot actions, while a learned component compensates for slip and tracking error.
+        Because the robots are physically coupled through the object they carry, one robot's errors directly affect its
+        partner, and EgoCo is designed to keep both robots consistent under this coupling. We evaluate EgoCo on 2,000
+        simulated routes and deploy it zero-shot on two Unitree G1 humanoids.
+      </p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <div class="levels">
+        <article>
+          <span class="lv hi">High level</span>
+          <h3>Situation-centric planner</h3>
+          <p>From both robots' egocentric LiDAR views, odometry, and the goal, the planner decides where the box should go
+            next and outputs the next object waypoint. It is map-free and replans in a closed loop as new
+            situations appear: a door ahead, the doorway itself, or a corridor turning toward the goal.</p>
+        </article>
+        <article>
+          <span class="lv mid">Mid level · 25 Hz</span>
+          <h3>KinCo-RL</h3>
+          <p>A multi-robot policy in which each robot proposes the object's motion from its own observation. A
+            rigid-body consensus step reconciles the two proposals into kinematically compatible velocity and arm
+            commands, and the learned residual absorbs slip and tracking error.</p>
+        </article>
+        <article>
+          <span class="lv lo">Low level · 50 Hz</span>
+          <h3>Whole-body controller</h3>
+          <p>A whole-body controller tracks the commanded base velocity and hand targets on each humanoid while
+            the robots carry the shared load together.</p>
+        </article>
+      </div>
+
+      <h3 class="sub">Staged training in Isaac Lab</h3>
+      <ol class="stages">
+        <li><b>Stage 0 · WBC.</b> Train the whole-body controller under random hand loads.</li>
+        <li><b>Stage 1 · KinCo-RL.</b> Train the cooperative mid-level policy with a central critic, with the controller frozen.</li>
+        <li><b>Stage 2 · Teacher planner.</b> Train a privileged planner with full state and reference routes across 10 layouts.</li>
+        <li><b>Stage 3 · Student planner.</b> Distill into an egocentric planner that uses only both robots' LiDAR and the goal, with DAgger followed by RL.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Videos</h2>
+      <div class="placeholder">Real-world and simulation videos coming soon.</div>
+    </section>
+
+    <section>
+      <h2>Citation</h2>
+      <p class="muted">BibTeX will be available when the paper is released.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>© <span id="y"></span> EgoCo authors · <a href="https://chloeqxq.github.io/">Qixin Xiao</a></p>
+  </footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
