@@ -4,31 +4,61 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying</title>
-  <meta name="description" content="EgoCo: two humanoids carry a long object through unfamiliar multi-room environments using only onboard egocentric sensing and communication, with no motion capture, prebuilt map, or prescribed route." />
+  <meta name="description" content="EgoCo is a hierarchical framework that lets two humanoids carry a long object through unfamiliar rooms using only onboard LiDAR, proprioception and inter-robot communication, without motion capture, a prior map or a prescribed route." />
   <link rel="canonical" href="https://chloeqxq.github.io/egoco/" />
+  <meta property="og:type" content="website" />
   <meta property="og:title" content="EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying" />
-  <meta property="og:description" content="Humanoid–humanoid collaborative carrying from egocentric perception, deployed zero-shot on two Unitree G1 humanoids." />
-  <meta property="og:image" content="https://chloeqxq.github.io/egoco/static/overview.jpg" />
+  <meta property="og:description" content="Two Unitree G1 humanoids carry a long box from room to room using only onboard LiDAR, odometry and a radio link. No motion capture, no prior map, no reference route." />
+  <meta property="og:image" content="https://chloeqxq.github.io/egoco/static/figs/og.jpg" />
   <meta property="og:url" content="https://chloeqxq.github.io/egoco/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying" />
+  <meta name="twitter:image" content="https://chloeqxq.github.io/egoco/static/figs/og.jpg" />
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem("egoco-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/style.css?v=2" />
 </head>
 <body>
-  <header class="hero">
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="#top">EgoCo</a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#generalization">Generalization</a>
+        <a href="#real">Real World</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
     <div class="wrap">
-      <p class="eyebrow">Humanoid–Humanoid Collaboration</p>
+      <p class="eyebrow">Multi-Humanoid Collaboration · Egocentric Perception</p>
       <h1><span class="brand">EgoCo</span>: From Egocentric Perception to Object-Centric Collaborative Carrying</h1>
 
       <p class="authors">
-        <a href="https://chloeqxq.github.io/" target="_blank" rel="noopener">Qixin Xiao</a>,
-        <span>Z. Xu</span>,
-        <span>Y. Li</span>,
-        <span>H. Liu</span>,
-        <a href="https://web.eecs.umich.edu/~stellayu/" target="_blank" rel="noopener">Stella X. Yu</a>
+        <span>Qixin Xiao</span>
+        <span>Zhengjie Xu</span>
+        <span>Ye Li</span>
+        <span>Haochen Liu</span>
+        <span>Stella X. Yu</span>
       </p>
-      <p class="affil"><img src="static/umich.png" alt="" /> University of Michigan</p>
+      <p class="affil"><img src="static/umich.png" alt="" /> University of Michigan, Ann Arbor</p>
 
       <div class="buttons">
         <span class="btn disabled" title="Coming soon">
@@ -43,89 +73,372 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
           Code <em>soon</em>
         </span>
+        <a class="btn ghost" href="#bibtex">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM14 4.5V9h4.5zM8.5 12.5l-2 2 2 2 1-1-1-1 1-1zm7 0-1 1 1 1-1 1 1 1 2-2zM11.6 18l1.3-6.5 1.1.2-1.3 6.5z"/></svg>
+          BibTeX
+        </a>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <figure class="teaser">
-      <a href="static/overview.jpg" target="_blank" rel="noopener"><img src="static/overview.jpg" alt="EgoCo overview: map-free egocentric perception, a situation-centric high-level planner, a kinematics-consistent mid-level policy, a whole-body low-level controller, and staged training in Isaac Lab" /></a>
+    <figure class="fig teaser">
+      <a href="static/figs/teaser.jpg" target="_blank" rel="noopener"><img src="static/figs/teaser.jpg" alt="Two Unitree G1 humanoids carry a long box from one room, through a corridor, to a goal in another room; real-world frames show finding the door, rotating through the corridor and adjusting to reach the goal" /></a>
       <figcaption>
-        <strong>EgoCo overview.</strong> Two humanoids carry a long object to a goal through unfamiliar multi-room layouts.
-        Each robot perceives only through its own onboard LiDAR; a hierarchy of planner, multi-robot policy, and
-        whole-body controller turns these egocentric views into coordinated motion.
+        <strong>EgoCo collaboratively carries a long, heavy box from one room to another using onboard perception.</strong>
+        The policy is deployed zero-shot in a real scene with unstructured objects: (a) find the door and re-position to
+        pass, (b) rotate continuously through the corridor, (c) adjust to reach the goal. No motion capture or pre-built
+        maps are used in deployment.
       </figcaption>
     </figure>
 
-    <section class="stats">
-      <div><b>0</b><span>motion capture, prebuilt maps, or reference routes</span></div>
-      <div><b>2,000</b><span>simulated evaluation routes</span></div>
-      <div><b>2×</b><span>Unitree G1 humanoids, deployed zero-shot</span></div>
+    <section class="stats" aria-label="Key numbers">
+      <div><b>89.8%</b><span>full-route success over 500 validation routes from egocentric LiDAR</span></div>
+      <div><b>2,000</b><span>simulated training routes across 10 multi-room layouts</span></div>
+      <div><b>0</b><span>motion capture, prior maps or reference routes at deployment</span></div>
+      <div><b>2.7 ms</b><span>per decision on one CPU thread, vs. 14 ms for HALO</span></div>
     </section>
 
-    <section>
+    <section id="abstract">
       <h2>Abstract</h2>
-      <p>
-        Carrying a long object together through an unfamiliar building requires two humanoids to agree on where the
-        shared object should go next, while each robot sees only part of the scene. We present <b>EgoCo</b>, a
-        hierarchical framework for object-centric collaborative carrying from egocentric perception. The robots rely
-        only on onboard sensing and lightweight communication, without motion capture, a prebuilt map, or a prescribed
-        route. Each robot proposes the shared object's motion from its own view; rigid-body kinematics turns these
-        proposals into compatible per-robot actions, while a learned component compensates for slip and tracking error.
-        Because the robots are physically coupled through the object they carry, one robot's errors directly affect its
-        partner, and EgoCo is designed to keep both robots consistent under this coupling. We evaluate EgoCo on 2,000
-        simulated routes and deploy it zero-shot on two Unitree G1 humanoids.
+      <p class="lead">
+        Two humanoids carrying a long object through unfamiliar rooms must navigate narrow passages, coordinate their
+        motions, and maintain stable support. Existing methods typically rely on external tracking or prescribed motion
+        guidance. We propose <b>EgoCo</b>, a hierarchical framework that organizes navigation and coordination around the
+        shared object using onboard LiDAR, proprioception, and inter-robot communication. A situation-centric planner
+        selects object waypoints from egocentric perception through privileged imitation and reinforcement learning,
+        without requiring a prior map or route. For coordination, Kinematic-Consensus RL combines object-motion proposals
+        and uses rigid-body kinematics to derive compatible robot commands, with learned corrections for slippage and
+        tracking errors. A low-level controller trained for carrying executes these commands while maintaining balance
+        and steady load support. Experiments on 2,000 simulated routes across ten multi-room layouts, together with
+        real-world deployment on two Unitree G1 humanoids, demonstrate the effectiveness of EgoCo without external
+        tracking.
       </p>
     </section>
 
     <section>
+      <h2>Why is this hard?</h2>
+      <div class="cards three">
+        <article>
+          <span class="num">1</span>
+          <h3>Planning from egocentric perception</h3>
+          <p>Each robot sees only part of its surroundings, often hidden by the object and its partner, yet the team must
+            pass doors and corridors while accounting for the space the partner and the object occupy.</p>
+        </article>
+        <article>
+          <span class="num">2</span>
+          <h3>Physical coordination</h3>
+          <p>Each robot's motion moves the object and its partner. The two motions must stay compatible despite noisy
+            observations, imperfect control and communication delays.</p>
+        </article>
+        <article>
+          <span class="num">3</span>
+          <h3>Physical stability</h3>
+          <p>The object rests on the hands, held only by friction, with no grasping or tactile feedback. Small changes in
+            gait or posture can make it slip, tilt or fall.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="method">
       <h2>Method</h2>
+      <p>
+        EgoCo turns <b>Ego</b>centric perception into object-centric <b>Co</b>llaborative action. The shared object
+        links every level of the hierarchy: where to move the object, how to coordinate the robots, and how to keep it
+        supported. The levels are trained bottom-up with reinforcement learning in Isaac Lab, each on top of the frozen
+        levels below it.
+      </p>
+      <figure class="fig wide">
+        <a href="static/figs/framework.jpg" target="_blank" rel="noopener"><img src="static/figs/framework.jpg" alt="EgoCo framework: map-free egocentric perception, the high-level situation-centric planner, the mid-level KinCo-RL policy with consensus, the low-level controller, and staged training in Isaac Lab" loading="lazy" /></a>
+        <figcaption>
+          <strong>Overview of EgoCo.</strong> <em>High level:</em> from both robots' egocentric LiDAR accumulated in an
+          occupancy grid, onboard estimates and the goal, the planner outputs the next waypoint of the carried object.
+          <em>Mid level:</em> on each robot, the KinCo-RL policy proposes an object-level motion; the two proposals are
+          averaged over the radio link, and a closed-form kinematic layer converts the agreed motion into each robot's
+          body velocity and hand shift. <em>Low level:</em> the controller tracks the body velocity while the arms hold
+          the load. Dashed components (privileged teacher, reference route, critics) exist only in training.
+        </figcaption>
+      </figure>
+
       <div class="levels">
-        <article>
-          <span class="lv hi">High level</span>
+        <article class="lv-hi">
+          <span class="lv">High level · 2 Hz</span>
           <h3>Situation-centric planner</h3>
-          <p>From both robots' egocentric LiDAR views, odometry, and the goal, the planner decides where the box should go
-            next and outputs the next object waypoint. It is map-free and replans in a closed loop as new
-            situations appear: a door ahead, the doorway itself, or a corridor turning toward the goal.</p>
+          <p>A privileged teacher first learns to carry the object along reference routes and to correct them where the
+            lower levels would collide. An egocentric student, which never sees the route or a map, then learns the
+            <em>local</em> skills every route is made of: approaching a door, aligning the object with it, passing
+            through. It is distilled with DAgger and refined with PPO.</p>
+          <ul>
+            <li>Input: 3×96×96 occupancy grid over 8 m × 8 m, fused from both robots' LiDAR with decay</li>
+            <li>Output: the next object waypoint</li>
+          </ul>
         </article>
-        <article>
-          <span class="lv mid">Mid level · 25 Hz</span>
-          <h3>KinCo-RL</h3>
-          <p>A multi-robot policy in which each robot proposes the object's motion from its own observation. A
-            rigid-body consensus step reconciles the two proposals into kinematically compatible velocity and arm
-            commands, and the learned residual absorbs slip and tracking error.</p>
+        <article class="lv-mid">
+          <span class="lv">Mid level · 25 Hz</span>
+          <h3>Kinematic-Consensus RL</h3>
+          <p>Both robots act on the <em>object</em>: each proposes an object motion, the proposals are averaged, and a
+            closed-form rigid-body layer maps the agreed motion back to each robot. A learned residual on top of a
+            proportional prior corrects for slippage and tracking errors.</p>
+          <ul>
+            <li>Constrained PPO with dual ascent on four carry constraints</li>
+            <li>Object offset estimated from the two robots' arm loads</li>
+          </ul>
         </article>
-        <article>
-          <span class="lv lo">Low level · 50 Hz</span>
-          <h3>Whole-body controller</h3>
-          <p>A whole-body controller tracks the commanded base velocity and hand targets on each humanoid while
-            the robots carry the shared load together.</p>
+        <article class="lv-lo">
+          <span class="lv">Low level · 50 Hz</span>
+          <h3>Carry-aware controller</h3>
+          <p>Drives the 15 leg and waist joints from proprioception, while the arms hold the posture set by the mid
+            level. It is trained for small, accurate steps, stopping in balance, and steady hands under random weight,
+            partner-pull and disturbance forces on the arms.</p>
+          <ul>
+            <li>Command: planar body velocity + arm joint targets</li>
+            <li>Palm-velocity reward keeps the hands moving like a rigid tray</li>
+          </ul>
         </article>
+      </div>
+
+      <div class="split">
+        <figure class="fig">
+          <a href="static/figs/kinco.jpg" target="_blank" rel="noopener"><img src="static/figs/kinco.jpg" alt="Kinematic consensus: robot i and robot j each propose an object motion; the averaged motion u, yaw rate omega and hand shift c determine each robot's body velocity" loading="lazy" /></a>
+          <figcaption><strong>Kinematic consensus.</strong> Each robot proposes a motion of the object. The proposals are
+            averaged, and each robot executes the body velocity that the agreed rigid-body motion induces at its own
+            position, plus a hand shift along the object to keep it centered.</figcaption>
+        </figure>
+        <div class="split-text">
+          <h3>Coordination built into the action space</h3>
+          <p>A standard multi-agent policy, where each robot outputs its own body velocity, must discover from reward alone
+            that the two velocities have to agree. In KinCo-RL each robot <i>i</i> outputs an object command
+            <span class="math">u<sub>i</sub><sup>c</sup> = (V<sub>i</sub>, ω<sub>i</sub>, c<sub>i</sub>)</span>, and both execute
+            the average:</p>
+          <p class="eq"><span class="math">u = ½ (u<sub>i</sub><sup>c</sup> + ũ<sub>j</sub><sup>c</sup>)</span></p>
+          <p>Each robot then moves as one point of the same rigid body, with a formation feedback term that removes drift
+            in spacing and relative heading. A pure rotation of the object becomes the correct opposite translations of
+            the robots without being learned. What remains to be learned is how to move the object, not how to stay
+            compatible with the partner.</p>
+        </div>
       </div>
 
       <h3 class="sub">Staged training in Isaac Lab</h3>
       <ol class="stages">
-        <li><b>Stage 0 · WBC.</b> Train the whole-body controller under random hand loads.</li>
-        <li><b>Stage 1 · KinCo-RL.</b> Train the cooperative mid-level policy with a central critic, with the controller frozen.</li>
-        <li><b>Stage 2 · Teacher planner.</b> Train a privileged planner with full state and reference routes across 10 layouts.</li>
-        <li><b>Stage 3 · Student planner.</b> Distill into an egocentric planner that uses only both robots' LiDAR and the goal, with DAgger followed by RL.</li>
+        <li><span>Stage 0</span><div><b>Carry-aware controller</b> with random hand loads, mirror augmentation and domain randomization.</div></li>
+        <li><span>Stage 1</span><div><b>KinCo-RL</b> with a centralized critic on top of the frozen controller, on single waypoints and long waypoint chains.</div></li>
+        <li><span>Stage 2</span><div><b>Privileged teacher</b> on reference routes in 10 layouts, with a curriculum that focuses on the segments where it fails.</div></li>
+        <li><span>Stage 3</span><div><b>Egocentric student</b> from both robots' LiDAR and the goal: DAgger warm-up, then PPO with a critic initialized from the teacher.</div></li>
       </ol>
+      <p class="note">No level takes ground-truth state as input. On the robot, LiDAR-inertial odometry (FAST-LIO2) gives each
+        robot's pose, the robots exchange a ten-scalar message every mid-level step plus their latest LiDAR frame every
+        high-level step, and the same estimation pipeline, with injected errors, is used in simulation.</p>
     </section>
 
     <section>
-      <h2>Videos</h2>
-      <div class="placeholder">Real-world and simulation videos coming soon.</div>
+      <h2>Comparison with prior systems</h2>
+      <p>Prior human–humanoid and multi-humanoid transport systems obtain object and partner states from motion capture or
+        external tracking, and follow a given command, path or map. EgoCo is the first to achieve both MoCap-free and
+        map-free collaborative carrying.</p>
+      <div class="table-wrap">
+        <table class="checks">
+          <thead>
+            <tr><th>Method</th><th>Humanoid</th><th>Large obj.</th><th>MoCap-free</th><th>Map-free</th><th>Egocentric</th><th>Decentral.</th><th>Real</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CooHOI</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td></tr>
+            <tr><td>TeamHOI</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td></tr>
+            <tr><td>CoCarry</td><td class="y">✓</td><td class="y">✓</td><td class="u">–</td><td class="n">✗</td><td class="n">✗</td><td class="u">–</td><td class="y">✓</td></tr>
+            <tr><td>Pandit et al.</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>C2C</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>HALO</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr class="ours"><td>EgoCo (ours)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">– : not reported.</p>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>Two simulated Unitree G1 humanoids carry a 1.25 m box (up to 6 kg) through ten multi-room layouts in four
+        families, with 0.9 m doors, 1.5 m corridors and clutter along the walls. Each layout is evaluated on 50
+        start–goal routes, half with the team facing the route (Normal) and half turned around (Turned). The student
+        receives no map and no reference path.</p>
+
+      <figure class="fig wide">
+        <a href="static/figs/layouts.jpg" target="_blank" rel="noopener"><img src="static/figs/layouts.jpg" alt="Six multi-room layouts (U-shape, L-shape, C-shape, two each) with the paths of robot i in blue and robot j in red from start to goal" loading="lazy" /></a>
+        <figcaption><strong>Multi-room layouts.</strong> U-, L- and C-Shape layouts, two of each (the four Two-Room
+          layouts are not shown). Each panel shows one start–goal route with the paths of robot <i>i</i> (blue) and
+          robot <i>j</i> (red).</figcaption>
+      </figure>
+
+      <h3 class="sub">Full-route collaborative carrying</h3>
+      <div class="table-wrap">
+        <table class="results">
+          <thead>
+            <tr><th rowspan="2">Low level</th><th rowspan="2">High level</th><th colspan="4">Success rate by layout ↑</th><th colspan="2">Start heading ↑</th><th rowspan="2">Overall SR ↑</th><th rowspan="2">Smooth. ↓</th></tr>
+            <tr><th>Two-Room</th><th>U</th><th>L</th><th>C</th><th>Normal</th><th>Turned</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="2" class="grp">AMO</td><td class="l">Teacher (privileged)</td><td>55%</td><td>40%</td><td>55%</td><td>70%</td><td>70%</td><td>40%</td><td>58%</td><td>1.81</td></tr>
+            <tr><td class="l">Student</td><td>45%</td><td>32%</td><td>49%</td><td>67%</td><td>64%</td><td>28%</td><td>51%</td><td>1.91</td></tr>
+            <tr class="sep"><td rowspan="2" class="grp">Ours</td><td class="l">Teacher (privileged)</td><td class="b1">100%</td><td class="b1">100%</td><td class="b1">100%</td><td class="b2">75%</td><td class="b2">90%</td><td class="b1">100%</td><td class="b1">95%</td><td class="b2">1.09</td></tr>
+            <tr class="ours"><td class="l">Student (EgoCo)</td><td class="b2">96.5%</td><td class="b2">92.0%</td><td class="b2">83.0%</td><td class="b1">81.0%</td><td class="b1">94.8%</td><td class="b2">84.8%</td><td class="b2">89.8%</td><td class="b1">0.99</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Smooth.: executed path length over reference path length on successful routes (lower is smoother).
+        The teacher sees privileged state and the reference route and is an upper bound. Darker cells mark the best value
+        in each column, lighter cells the second best.</p>
+
+      <div class="split">
+        <div class="split-text">
+          <h3>Key findings</h3>
+          <ul class="findings">
+            <li>The carry-aware controller lifts the privileged teacher from <b>58% to 95%</b> and the egocentric student from
+              <b>51% to 89.8%</b>, compared with the same pipeline on AMO.</li>
+            <li>With AMO, turned-around starts collapse (student 28%). With our controller the teacher solves all of them,
+              so most of those failures come from the low level, not from planning.</li>
+            <li>The student even exceeds the teacher on C-Shape layouts and Normal starts, and its paths are as long as the
+              reference (0.99).</li>
+          </ul>
+        </div>
+        <figure class="fig">
+          <a href="static/figs/traj.jpg" target="_blank" rel="noopener"><img src="static/figs/traj.jpg" alt="Example route in a Two-Room layout: reference path in grey, teacher dashed, student in purple" loading="lazy" /></a>
+          <figcaption><strong>Example route.</strong> Reference (grey), teacher (dashed) and student (purple) in a
+            Two-Room layout.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub">Prior methods on our routes</h3>
+      <p>On the same 500 validation routes, prior methods are given ground-truth state and a path or reference, while
+        EgoCo uses onboard sensing only.</p>
+      <div class="table-wrap">
+        <table class="results">
+          <thead>
+            <tr><th>Method</th><th>Inputs at test time</th><th>Overall SR ↑</th><th>Hand-off ↓</th><th>Time (s) ↓</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CoCarry</td><td class="l">GT state + reference</td><td class="b2">64.8%</td><td class="b2">0.1%</td><td>128.1</td></tr>
+            <tr><td>Pandit et al.</td><td class="l">GT state + path</td><td>18.0%</td><td>0.2%</td><td>110.4</td></tr>
+            <tr><td>C2C</td><td class="l">GT state + path</td><td>4.0%</td><td>0.2%</td><td class="b2">67.3</td></tr>
+            <tr><td>HALO</td><td class="l">GT state + path</td><td>19.4%</td><td>5.9%</td><td>111.6</td></tr>
+            <tr class="ours"><td>EgoCo (ours)</td><td class="l">Onboard only</td><td class="b1">89.8%</td><td class="b1">0.0%</td><td class="b1">53.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Hand-off: share of time a carrier's hands do not touch the object. Time: mean time to reach the
+        goal on successful routes. The baselines fail mostly through wall contact at door frames and dropped or tilted
+        objects.</p>
+
+      <h3 class="sub">Ablations</h3>
+      <div class="ablations">
+        <div class="abl">
+          <h4>Mid level (KinCo-RL) · flat-ground goal-pose success</h4>
+          <div class="bars">
+            <div class="bar ours"><span>Full KinCo-RL</span><i style="--v:83"></i><b>83.0%</b></div>
+            <div class="bar"><span>w/o self-perception aux.</span><i style="--v:71.5"></i><b>71.5%</b></div>
+            <div class="bar"><span>w/o potential shaping</span><i style="--v:71"></i><b>71.0%</b></div>
+            <div class="bar"><span>w/o mirror symmetry</span><i style="--v:70.5"></i><b>70.5%</b></div>
+            <div class="bar"><span>w/o constrained opt.</span><i style="--v:70"></i><b>70.0%</b></div>
+            <div class="bar"><span>w/o consensus</span><i style="--v:66"></i><b>66.0%</b></div>
+            <div class="bar"><span>w/o formation feedback</span><i style="--v:54"></i><b>54.0%</b></div>
+            <div class="bar"><span>w/o physics prior</span><i style="--v:2.5"></i><b>2.5%</b></div>
+          </div>
+          <p class="caption">The full method is also best on formation error (2.01 cm) and hand-off (0.5%). Acting on the
+            object through the kinematic layer is what makes coordination learnable: without it training fails.</p>
+        </div>
+        <div class="abl">
+          <h4>High level · full-route success, Two-Room layouts</h4>
+          <div class="bars">
+            <div class="bar ours"><span>Full (teacher → student)</span><i style="--v:100"></i><b>100%</b></div>
+            <div class="bar"><span>Open-loop reference replay</span><i style="--v:27.5"></i><b>27.5%</b></div>
+            <div class="bar"><span>Goal-only RL, no teacher</span><i style="--v:0"></i><b>0%</b></div>
+          </div>
+          <p class="caption">Replaying the reference without perception feedback lets tracking errors accumulate, and RL from
+            the goal alone completes no route in the same 5 h budget. Distillation from the teacher makes the high level
+            learnable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="generalization">
+      <h2>Generalization to unseen layouts</h2>
+      <p>Without further training, the student is evaluated on seven layouts never seen in training, which differ in
+        shape, number of rooms, doors and corners, and passage width (some narrower than any training scene).</p>
+      <div class="split top">
+        <div class="abl">
+          <div class="bars">
+            <div class="bar"><span>L-Shape, short corridor</span><i style="--v:94"></i><b>94%</b></div>
+            <div class="bar"><span>Adjacent rooms, shared door</span><i style="--v:88"></i><b>88%</b></div>
+            <div class="bar"><span>Two-Room, new door offset</span><i style="--v:52"></i><b>52%</b></div>
+            <div class="bar"><span>S corridor (two corners)</span><i style="--v:50"></i><b>50%</b></div>
+            <div class="bar"><span>T junction</span><i style="--v:44"></i><b>44%</b></div>
+            <div class="bar"><span>0.8 m door, 1.2 m corridor</span><i style="--v:40"></i><b>40%</b></div>
+            <div class="bar"><span>Third room on corridor</span><i style="--v:36"></i><b>36%</b></div>
+          </div>
+          <p class="caption">Zero-shot success rate on 50 routes per unseen layout.</p>
+        </div>
+        <figure class="fig">
+          <a href="static/figs/unseen.jpg" target="_blank" rel="noopener"><img src="static/figs/unseen.jpg" alt="Six unseen layouts with one successful student rollout each in orange and the grey reference for comparison" loading="lazy" /></a>
+          <figcaption>One successful student rollout (orange) in each of six unseen layouts. The grey reference is shown
+            for comparison only; the student does not receive it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="real">
+      <h2>Real-world deployment</h2>
+      <div class="cards three compact">
+        <article><h3>Hardware</h3><p>Two Unitree G1 humanoids, each with a head-mounted Livox MID-360 LiDAR.</p></article>
+        <article><h3>Object</h3><p>A 1.25 m wooden bar of about 5–6 kg, resting on the forearms by friction.</p></article>
+        <article><h3>Inputs</h3><p>Onboard LiDAR, LiDAR-inertial odometry and partner messages only. No AprilTags, motion capture or prebuilt map.</p></article>
+      </div>
+      <p>The policy is deployed zero-shot in two settings: carrying the object from one room to another and back, and
+        carrying it along a U-Shape layout (see the figure at the top of this page).</p>
+      <div class="placeholder">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span>Real-world and simulation videos coming soon.</span>
+      </div>
     </section>
 
     <section>
-      <h2>Citation</h2>
-      <p class="muted">BibTeX will be available when the paper is released.</p>
+      <h2>Limitations</h2>
+      <p>The system is evaluated in static scenes on flat ground, with a known object geometry and initial formation. The
+        consensus step relies on a radio link between the robots, LiDAR is the only exteroceptive sensor, and the method
+        is formulated and tested for two robots.</p>
+    </section>
+
+    <section id="bibtex">
+      <div class="bib-head">
+        <h2>BibTeX</h2>
+        <button class="copy" type="button" data-target="bib">Copy</button>
+      </div>
+      <pre id="bib"><code>@misc{xiao2026egoco,
+  title  = {EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying},
+  author = {Xiao, Qixin and Xu, Zhengjie and Li, Ye and Liu, Haochen and Yu, Stella X.},
+  year   = {2026},
+  url    = {https://chloeqxq.github.io/egoco/}
+}</code></pre>
     </section>
   </main>
 
   <footer class="wrap foot">
-    <p>© <span id="y"></span> EgoCo authors · <a href="https://chloeqxq.github.io/">Qixin Xiao</a></p>
+    <p>© <span id="y"></span> EgoCo authors · University of Michigan, Ann Arbor</p>
   </footer>
-  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+    document.querySelector(".theme-toggle").addEventListener("click", function () {
+      var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      try { localStorage.setItem("egoco-theme", t); } catch (e) {}
+    });
+    document.querySelectorAll(".copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var text = document.getElementById(b.dataset.target).innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          b.textContent = "Copied";
+          setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
